@@ -1,0 +1,174 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --asphalt: #0b0c10;
+  --asphalt-deep: #121216;
+  --carbon: #1a1b22;
+  --racing-red: #e10600;
+  --drs: #00d2be;
+  --caution: #ffd700;
+  --fastest: #a855f7;
+  --nav-h: 64px;
+  --bar-h: 28px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    background-color: var(--asphalt);
+    overflow-x: clip;
+  }
+
+  body {
+    @apply bg-asphalt font-sans text-base text-ink-soft antialiased;
+    line-height: 1.6;
+    overflow-x: hidden;
+    min-height: 100svh;
+    /* Subtle, restrained asphalt grain so flat black never feels empty */
+    background-image:
+      radial-gradient(1200px 600px at 85% -10%, rgba(225, 6, 0, 0.08), transparent 60%),
+      radial-gradient(900px 500px at -10% 40%, rgba(0, 210, 190, 0.04), transparent 60%);
+    background-attachment: fixed;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-black uppercase text-ink;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+
+  p {
+    max-width: 68ch;
+  }
+
+  ::selection {
+    background: var(--racing-red);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--drs);
+    outline-offset: 3px;
+  }
+
+  img,
+  video,
+  svg {
+    max-width: 100%;
+  }
+}
+
+@layer components {
+  /* Diagonal carbon-fibre weave surface */
+  .carbon {
+    background-color: var(--carbon);
+    background-image: theme('backgroundImage.carbon-weave');
+    background-size: 8px 8px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: theme('boxShadow.carbon');
+  }
+
+  .carbon-dark {
+    background-color: var(--asphalt-deep);
+    background-image: theme('backgroundImage.carbon-weave');
+    background-size: 8px 8px;
+  }
+
+  .band-deep {
+    background-color: var(--asphalt-deep);
+  }
+
+  /* Red / white kerb strip */
+  .kerb {
+    background-image: theme('backgroundImage.kerb');
+  }
+
+  .checkered {
+    background-image: theme('backgroundImage.checkered');
+    background-size: 24px 24px;
+  }
+
+  .speedlines {
+    background-image: theme('backgroundImage.speed-lines');
+  }
+
+  /* Broadcast helpers */
+  .headline-fluid {
+    font-size: clamp(2.25rem, 6vw, 5.5rem);
+    line-height: 0.98;
+  }
+
+  .section-title-fluid {
+    font-size: clamp(1.9rem, 4.2vw, 3.5rem);
+  }
+
+  .hero-number {
+    font-family: var(--font-orbitron), var(--font-titillium), sans-serif;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .telemetry-text {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+  }
+
+  .tap-44 {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .section-pad {
+    @apply px-4 py-16 sm:px-6 md:py-24 lg:px-10;
+  }
+
+  .container-race {
+    @apply mx-auto w-full max-w-7xl;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Scrollbar styling (WebKit + Firefox) */
+html {
+  scrollbar-color: #3a3b44 var(--asphalt);
+  scrollbar-width: thin;
+}
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--asphalt);
+}
+::-webkit-scrollbar-thumb {
+  background: #2c2d36;
+  border-radius: 6px;
+  border: 2px solid var(--asphalt);
+}
+
+/* Respect OS reduced-motion: kill decorative motion, keep content readable */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-ticker {
+    animation: none !important;
+  }
+}
